@@ -17,7 +17,7 @@
 @font-face{font-family:'Plex AR';font-weight:700;font-display:swap;src:url(fonts/plex-ar-700.woff2) format('woff2')}
 :root{--ink:#222a2e;--g:#222a2e;--g2:#2e383c;--gold:#e9a23b;--gold-d:#b7791f;--sand:#f7f5f2;--card:#fff;--line:#e8e4de;--mut:#5c5a56;--r:18px;--navbg:rgba(255,255,255,.96);--ic:#f7ecd2;--link:#8a6d1f;--darkbtn:#222a2e;--darkbtn-ink:#fff;--hot:#222a2e;--sh:rgba(34,42,46,.12);color-scheme:light}
 :root[data-theme=dark]{--ink:#e8e6e1;--g:#14181a;--g2:#e9a23b;--sand:#101314;--card:#1a1f22;--line:#2a3134;--mut:#a8a49e;--navbg:rgba(16,19,20,.94);--ic:#2e2a1c;--link:#e9a23b;--darkbtn:#e9a23b;--darkbtn-ink:#2a1d05;--hot:#222a2e;--sh:rgba(0,0,0,.4);color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}
 body{margin:0;font-family:'Plex AR',system-ui,'Noto Sans Arabic','Segoe UI',sans-serif;background:var(--sand);color:var(--ink);font-size:16px;line-height:1.8}
 a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -56,9 +56,9 @@ h2{text-align:center;font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;line-heigh
 .sub{text-align:center;color:var(--mut);max-width:620px;margin:0 auto 38px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.card .ic{width:46px;height:46px;border-radius:14px;background:var(--ic);color:var(--ink);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.card .ic{width:46px;height:46px;border-radius:14px;background:var(--ic);color:var(--ink);display:grid;place-items:center;font-size:22px;margin-bottom:12px}.card .ic svg{width:24px;height:24px;display:block}.ph-ph .pi svg{width:32px;height:32px;display:block}
 .card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
-.card.new{border:2px solid var(--gold)}
+
 /* gallery */
 .shots{background:var(--card);border-block:1px solid var(--line)}
 .shot{text-align:center}
@@ -126,7 +126,7 @@ details[open]{box-shadow:0 8px 22px var(--sh)}details[open] p{animation:fadeIn .
 #navin a.l:hover:after{transform:scaleX(1)}
 html.tt *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
 @media(max-width:900px){.nav-in.open a.l{animation:fadeIn .25s ease both}.ph.a,.ph.b{animation:rise .8s ease both}}
-@media(max-width:560px){.brand small{display:none}.nav-in{gap:10px}.nav .btn{padding:0 14px;white-space:nowrap}}
+@media(max-width:560px){.brand small{display:none}.brand{font-size:18px;min-width:0}.brand img{width:32px;height:32px}.brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav{padding:0 10px}.nav-in{gap:8px;padding:6px 10px 6px 8px}.nav .btn[data-contact]{display:none}.tg{width:36px;height:36px}.lang-sel{min-width:0;max-width:128px;padding:0 8px;font-size:13px}.menu-btn{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 
 .lang-sel{min-height:40px;border:1.5px solid var(--gold);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:0 12px;cursor:pointer}
@@ -139,7 +139,7 @@ html.tt *{transition:background-color .35s ease,color .35s ease,border-color .35
  <a class="l" href="https://basmety.pages.dev" data-app>تسجيل الدخول</a>
  <a class="btn pri" href="https://wa.me/201013278411?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B5%D9%85%D8%AA%D9%8A" data-contact>تواصل معنا</a>
  <button class="tg" id="tg" type="button" aria-label="تبديل الوضع الليلي">☾</button>
- <select class="lang-sel" id="langSel" aria-label="Language / اللغة"><option value="ar">🌐 العربية</option><option value="en">🌐 English</option><option value="ur">🌐 اردو</option><option value="bn">🌐 বাংলা</option><option value="hi">🌐 हिन्दी</option></select>
+ <select class="lang-sel" id="langSel" aria-label="Language / اللغة"><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select>
  <button class="menu-btn" id="mb" aria-label="القائمة">☰</button>
 </div></header>
 
@@ -159,29 +159,29 @@ html.tt *{transition:background-color .35s ease,color .35s ease,border-color .35
  <div class="eyebrow">المميزات</div><h2>كل اللي محتاجه لإدارة فريقك، من غير ورق</h2>
  <p class="sub">مميزات شغالة فعلاً في بصمتي النهاردة، ومعاها اللي انضاف جديد.</p>
  <div class="grid3">
-  <div class="card"><div class="ic">◎</div><h3>بصمة بالموقع والسيلفي</h3><p>الحضور والانصراف من التطبيق بالموقع الجغرافي وصورة سيلفي، ويتعلّم أي بصمة مشبوهة للمراجعة.</p></div>
-  <div class="card"><div class="ic">⌖</div><h3>مواقع شغل بنطاق محدد</h3><p>تحدد مواقع الشغل على الخريطة ونطاق كل موقع، والبصمة بتتقبل من جواه بس.</p></div>
-  <div class="card"><div class="ic">◷</div><h3>ورديات وأوفر تايم واستراحات</h3><p>جداول ورديات وأيام راحة، حساب التأخير والأوفر تايم، وفترات الراحة بتتسجل.</p></div>
-  <div class="card"><div class="ic">▦</div><h3>إجازات بأرصدة</h3><p>سنوية وطارئة ومرضية وأذونات، والموظف يشوف رصيده، والمدير يحدد الأيام.</p></div>
-  <div class="card"><div class="ic">✉</div><h3>طلبات وموافقات</h3><p>طلبات إجازة وزيارة ميدانية وعمل من البيت وتبديل وردية وتصحيح بصمة، بمتابعة قيد الانتظار والمقبولة والمرفوضة.</p></div>
-  <div class="card"><div class="ic">▤</div><h3>جزاءات وقروض ومطالبات</h3><p>تسجيل الجزاءات والمكافآت والقروض ومطالبات المصروفات بالموافقات، والموظف يتابعها من تليفونه.</p></div>
-  <div class="card"><div class="ic">✔</div><h3>مهام للموظفين</h3><p>توزّع مهام على فريقك وتتابع حالتها: لسه، شغالة، خلصت.</p></div>
-  <div class="card"><div class="ic">⚙</div><h3>مدير ومشرف وصلاحيات</h3><p>المدير يشوف الكل، والمشرف فريقه، والموظف نفسه، وتقدر تعمل أدوار مخصصة.</p></div>
-  <div class="card"><div class="ic">♪</div><h3>إشعارات وتقارير</h3><p>إشعارات للطلبات والقرارات والتنبيهات، وتقارير حضور تتصدّر Excel أو CSV.</p></div>
-  <div class="card new"><div class="ic">★</div><h3>لوحة الشرف</h3><p>ترتيب الموظفين المميزين بأسماء مختصرة، والمدير هو اللي يفتحها أو يقفلها.</p></div>
-  <div class="card new"><div class="ic">▮</div><h3>حضوري الأسبوعي</h3><p>رسم لساعات الحضور كل يوم في الأسبوع، ومتوسط اليوم، ومقارنة بالأسبوع اللي فات.</p></div>
-  <div class="card new"><div class="ic">≡</div><h3>شريط الأسبوع</h3><p>أيام الأسبوع بحالة كل يوم (في الميعاد، تأخير، راحة)، وتتنقل بين الأسابيع.</p></div>
-  <div class="card new"><div class="ic">✦</div><h3>السلسلة والشارات</h3><p>كام يوم حضور ورا بعض من غير تأخير، وشارات بتتحقق وتحفّز الموظف.</p></div>
-  <div class="card new"><div class="ic">◆</div><h3>نقاط الأداء</h3><p>درجة من 100 للموظف: حضور والتزام بالمواعيد ومهام، وتقدير ظاهر قدامه.</p></div>
-  <div class="card new"><div class="ic">↻</div><h3>حضور بدون إنترنت</h3><p>لو النت قطع، البصمة بتتسجل بوقتها ومكانها الحقيقيين وتتبعت لوحدها لما النت يرجع.</p></div>
-  <div class="card new"><div class="ic">▦</div><h3>تقويم الحضور</h3><p>تقويم الشهر بألوان الحاضر والمتأخر والغائب والإجازة، ونسبة التزام الشهر.</p></div>
-  <div class="card new"><div class="ic">⚿</div><h3>صلاحيات لكل شخص</h3><p>حدد لكل مشرف نطاقه (كل الشركة، فريقه، أو موقع معيّن) وبيّن الصلاحيات اللي يحتاجها، أو ابدأ بقالب جاهز، وكل تغيير بيتسجل في سجل التغييرات.</p></div>
-  <div class="card new"><div class="ic">♥</div><h3>رصيد الإجازة المرضية</h3><p>المدير يحدد أيام الإجازة المرضية في السنة، والموظف يشوف المتبقي له على طول في لوحته.</p></div>
-  <div class="card new"><div class="ic">▧</div><h3>تقويم الشركة وملخص الشهر</h3><p>تقويم برصيد كل موظف وملخص شهري للحضور والغياب والإجازات، وأرشيف تقدر ترجع منه أي موظف.</p></div>
-  <div class="card new"><div class="ic">◈</div><h3>ملخص امبارح وإعلانات</h3><p>المدير يبدأ يومه بملخص الأمس، ويبعت إعلانات للفريق كله من مكان واحد.</p></div>
-  <div class="card new"><div class="ic">◉</div><h3>أجهزة متصلة وأمان</h3><p>تشوف الأجهزة المتصلة بحسابك، ويجيلك تنبيه لو حد دخل من جهاز جديد.</p></div>
-  <div class="card new"><div class="ic">⇩</div><h3>تصدير بيانات الشركة</h3><p>تصدير لبيانات الشركة كلها في خطوة واحدة، لما تحتاج تراجع أو تسلّم حسابك.</p></div>
-  <div class="card new"><div class="ic">▣</div><h3>لوحة صاحب المنصة</h3><p>شركات واشتراكات وتنبيهات "محتاج انتباهك" في الجرس، ووضع الدعم للدخول على أي شركة.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>بصمة بالموقع والسيلفي</h3><p>الحضور والانصراف من التطبيق بالموقع الجغرافي وصورة سيلفي، ويتعلّم أي بصمة مشبوهة للمراجعة.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3>مواقع شغل بنطاق محدد</h3><p>تحدد مواقع الشغل على الخريطة ونطاق كل موقع، والبصمة بتتقبل من جواه بس.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>ورديات وأوفر تايم واستراحات</h3><p>جداول ورديات وأيام راحة، حساب التأخير والأوفر تايم، وفترات الراحة بتتسجل.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>إجازات بأرصدة</h3><p>سنوية وطارئة ومرضية وأذونات، والموظف يشوف رصيده، والمدير يحدد الأيام.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>طلبات وموافقات</h3><p>طلبات إجازة وزيارة ميدانية وعمل من البيت وتبديل وردية وتصحيح بصمة، بمتابعة قيد الانتظار والمقبولة والمرفوضة.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><h3>جزاءات وقروض ومطالبات</h3><p>تسجيل الجزاءات والمكافآت والقروض ومطالبات المصروفات بالموافقات، والموظف يتابعها من تليفونه.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div><h3>مهام للموظفين</h3><p>توزّع مهام على فريقك وتتابع حالتها: لسه، شغالة، خلصت.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg></div><h3>مدير ومشرف وصلاحيات</h3><p>المدير يشوف الكل، والمشرف فريقه، والموظف نفسه، وتقدر تعمل أدوار مخصصة.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div><h3>إشعارات وتقارير</h3><p>إشعارات للطلبات والقرارات والتنبيهات، وتقارير حضور تتصدّر Excel أو CSV.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></div><h3>لوحة الشرف</h3><p>ترتيب الموظفين المميزين بأسماء مختصرة، والمدير هو اللي يفتحها أو يقفلها.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M11 20V6M17 20v-9M3 20h18"/></svg></div><h3>حضوري الأسبوعي</h3><p>رسم لساعات الحضور كل يوم في الأسبوع، ومتوسط اليوم، ومقارنة بالأسبوع اللي فات.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="8.2" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="13.4" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="18.6" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/></svg></div><h3>شريط الأسبوع</h3><p>أيام الأسبوع بحالة كل يوم (في الميعاد، تأخير، راحة)، وتتنقل بين الأسابيع.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6.5L21 12l-7 2.5L12 21l-2-6.5L3 12l7-2.5z"/></svg></div><h3>السلسلة والشارات</h3><p>كام يوم حضور ورا بعض من غير تأخير، وشارات بتتحقق وتحفّز الموظف.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a9 9 0 1 1 14 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.6"/></svg></div><h3>نقاط الأداء</h3><p>درجة من 100 للموظف: حضور والتزام بالمواعيد ومهام، وتقدير ظاهر قدامه.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/><path d="M4 4l16 16"/></svg></div><h3>حضور بدون إنترنت</h3><p>لو النت قطع، البصمة بتتسجل بوقتها ومكانها الحقيقيين وتتبعت لوحدها لما النت يرجع.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div><h3>تقويم الحضور</h3><p>تقويم الشهر بألوان الحاضر والمتأخر والغائب والإجازة، ونسبة التزام الشهر.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4.5"/><path d="M11.5 10.5L20 2M16 6l2.5 2.5M13.5 8.5L16 11"/></svg></div><h3>صلاحيات لكل شخص</h3><p>حدد لكل مشرف نطاقه (كل الشركة، فريقه، أو موقع معيّن) وبيّن الصلاحيات اللي يحتاجها، أو ابدأ بقالب جاهز، وكل تغيير بيتسجل في سجل التغييرات.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C12 20.5 4 15.5 4 10.3 4 7 6.6 5 9 5c1.6 0 2.7.9 3 2 .3-1.1 1.4-2 3-2 2.4 0 5 2 5 5.3 0 5.2-8 10.2-8 10.2z"/></svg></div><h3>رصيد الإجازة المرضية</h3><p>المدير يحدد أيام الإجازة المرضية في السنة، والموظف يشوف المتبقي له على طول في لوحته.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 16.5v-3M12 16.5v-5M16 16.5v-2"/></svg></div><h3>تقويم الشركة وملخص الشهر</h3><p>تقويم برصيد كل موظف وملخص شهري للحضور والغياب والإجازات، وأرشيف تقدر ترجع منه أي موظف.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L4 9v6l16 5V4z"/><path d="M8 15.5V19a1.5 1.5 0 0 0 3 0v-2.5"/></svg></div><h3>ملخص امبارح وإعلانات</h3><p>المدير يبدأ يومه بملخص الأمس، ويبعت إعلانات للفريق كله من مكان واحد.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div><h3>أجهزة متصلة وأمان</h3><p>تشوف الأجهزة المتصلة بحسابك، ويجيلك تنبيه لو حد دخل من جهاز جديد.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg></div><h3>تصدير بيانات الشركة</h3><p>تصدير لبيانات الشركة كلها في خطوة واحدة، لما تحتاج تراجع أو تسلّم حسابك.</p></div>
+  <div class="card new"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>لوحة صاحب المنصة</h3><p>شركات واشتراكات وتنبيهات "محتاج انتباهك" في الجرس، ووضع الدعم للدخول على أي شركة.</p></div>
  </div>
 </div></section>
 
@@ -191,15 +191,15 @@ html.tt *{transition:background-color .35s ease,color .35s ease,border-color .35
  <div class="grid3">
   <div class="shot"><div class="ph"><img src="img/honor-board.png" alt="لوحة الشرف" loading="lazy"></div><b>لوحة الشرف</b><span>ترتيب الموظفين</span></div>
   <div class="shot"><div class="ph"><img src="img/weekly-chart.png" alt="حضوري الأسبوعي" loading="lazy"></div><b>حضوري الأسبوعي</b><span>ساعات كل يوم</span></div>
-  <div class="shot"><div class="ph"><div class="ph-ph"><div class="pi">≡</div><b>شريط الأسبوع</b><span>حالة كل يوم — صورة الشاشة قريبًا</span></div></div><b>شريط الأسبوع</b><span>حالة كل يوم</span></div>
+  <div class="shot"><div class="ph"><div class="ph-ph"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="8.2" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="13.4" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/><rect x="18.6" y="9" width="3.5" height="6" rx="1" fill="currentColor" stroke="none"/></svg></div><b>شريط الأسبوع</b><span>حالة كل يوم — صورة الشاشة قريبًا</span></div></div><b>شريط الأسبوع</b><span>حالة كل يوم</span></div>
   <div class="shot"><div class="ph"><img src="img/streaks.png" alt="السلسلة والشارات" loading="lazy"></div><b>السلسلة والشارات</b><span>أيام ورا بعض</span></div>
   <div class="shot"><div class="ph"><img src="img/performance.png" alt="نقاط الأداء" loading="lazy"></div><b>نقاط الأداء</b><span>درجة من 100</span></div>
   <div class="shot"><div class="ph"><img src="img/offline.png" alt="حضور بدون إنترنت" loading="lazy"></div><b>حضور بدون إنترنت</b><span>البصمة بتستنى النت</span></div>
   <div class="shot"><div class="ph"><img src="img/calendar.png" alt="تقويم الحضور" loading="lazy"></div><b>تقويم الحضور</b><span>نسبة الالتزام</span></div>
   <div class="shot"><div class="ph"><img src="img/myboard.png" alt="لوحتي" loading="lazy"></div><b>لوحتي</b><span>الأرصدة بما فيها المرضي</span></div>
   <div class="shot"><div class="ph"><img src="img/home-screen.png" alt="الرئيسية" loading="lazy"></div><b>الرئيسية</b><span>الوردية وزر البصمة</span></div>
-  <div class="shot"><div class="ph"><div class="ph-ph"><div class="pi">♪</div><b>جرس صاحب المنصة</b><span>محتاج انتباهك — صورة الشاشة قريبًا</span></div></div><b>جرس صاحب المنصة</b><span>محتاج انتباهك</span></div>
-  <div class="shot"><div class="ph"><div class="ph-ph"><div class="pi">⚿</div><b>صلاحيات لكل شخص</b><span>نطاق وقوالب جاهزة — صورة الشاشة قريبًا</span></div></div><b>صلاحيات لكل شخص</b><span>نطاق وقوالب جاهزة</span></div>
+  <div class="shot"><div class="ph"><div class="ph-ph"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div><b>جرس صاحب المنصة</b><span>محتاج انتباهك — صورة الشاشة قريبًا</span></div></div><b>جرس صاحب المنصة</b><span>محتاج انتباهك</span></div>
+  <div class="shot"><div class="ph"><div class="ph-ph"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4.5"/><path d="M11.5 10.5L20 2M16 6l2.5 2.5M13.5 8.5L16 11"/></svg></div><b>صلاحيات لكل شخص</b><span>نطاق وقوالب جاهزة — صورة الشاشة قريبًا</span></div></div><b>صلاحيات لكل شخص</b><span>نطاق وقوالب جاهزة</span></div>
   <div class="shot"><div class="ph"><img src="img/menu.png" alt="القائمة" loading="lazy"></div><b>القائمة</b><span>كل شاشات الموظف</span></div>
  </div>
 </div></section>
